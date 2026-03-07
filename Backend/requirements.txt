@@ -1,4 +1,4 @@
-bcrypt
+bcrypt==4.0.1
 cryptography
 fastapi
 python-jose
@@ -6,3 +6,7 @@ python-multipart
 SQLAlchemy
 uvicorn
 passlib
+python-dotenv
+psycopg2-binary
+pandas
+requests
