@@ -92,3 +92,31 @@ export interface RendicionDetalle {
   medio?: string;
   responsable?: string;
 }
+export interface Compra {
+  id: string;
+  fecha_emision: string;
+  serie_cdp: string;
+  numero_cp: string;
+  numero_doc_identidad: string;
+  razon_social: string;
+  bi_gravado_dg: number;
+  igv_ipm_dg: number;
+  valor_adq_ng?: number;
+  icbper?: number;
+  otros_trib_cargos?: number;
+  total_cp: number;
+  moneda: string;
+  tipo_cambio?: number;
+  fecha_emision_doc_modificado?: string;
+  tipo_cp_modificado?: string;
+  serie_cp_modificado?: string;
+  numero_cp_modificado?: string;
+  detraccion?: string;
+  tipo_nota?: string;
+  est_comp?: string;
+  incal?: string;
+  has_comprobante: boolean;
+  has_detraccion: boolean;
+  in_folder: boolean;
+  created_at?: string;
+}

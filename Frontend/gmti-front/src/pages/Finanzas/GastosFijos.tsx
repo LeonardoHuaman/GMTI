@@ -6,7 +6,8 @@ import {
   Pencil, 
   Building2,
   Calendar,
-  CheckCircle2
+  CheckCircle2,
+  Trash2
 } from "lucide-react";
 import type { GastoFijo } from "@/types";
 
@@ -99,11 +100,23 @@ const GastosFijos: React.FC = () => {
     setEditingId(null);
   };
 
+  const handleDeleteGasto = async (id: number) => {
+    if (window.confirm("¿Estás seguro de que deseas eliminar este costo fijo? ¡Esta acción no se puede deshacer!")) {
+      const { error } = await supabase.from('gastos_fijos').delete().eq('id', id);
+      if (!error) {
+        fetchGastos();
+      } else {
+        alert("Hubo un error al eliminar el registro.");
+      }
+    }
+  };
+
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Gastos Fijos</h1>
+          <h1 className="text-2xl font-bold text-slate-900">Costos Fijos</h1>
           <p className="text-slate-500 font-medium">Planificación de costos operativos recurrentes</p>
         </div>
         <button 
@@ -111,7 +124,7 @@ const GastosFijos: React.FC = () => {
           className="flex items-center justify-center gap-2 px-6 py-3 bg-indigo-600 text-white font-bold rounded-xl shadow-lg hover:bg-indigo-700 transition-all active:scale-95"
         >
           <Plus size={20} />
-          NUEVO GASTO FIJO
+          NUEVO COSTO FIJO
         </button>
       </div>
 
@@ -127,7 +140,7 @@ const GastosFijos: React.FC = () => {
         ) : data.length === 0 ? (
           <div className="col-span-full py-12 text-center bg-white rounded-2xl border border-dashed border-slate-300">
             <Building2 className="mx-auto text-slate-300 mb-4" size={48} />
-            <p className="text-slate-500 font-bold uppercase tracking-widest text-sm">No hay gastos fijos configurados</p>
+            <p className="text-slate-500 font-bold uppercase tracking-widest text-sm">No hay costos fijos configurados</p>
           </div>
         ) : (
           data.map((g) => (
@@ -176,8 +189,16 @@ const GastosFijos: React.FC = () => {
                       estado: g.estado
                     }); setEditingId(g.id); setIsModalOpen(true); }}
                     className="p-2.5 bg-slate-50 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-xl transition-all"
+                    title="Editar Costo Fijo"
                   >
                     <Pencil size={18} />
+                  </button>
+                  <button 
+                    onClick={() => handleDeleteGasto(g.id)}
+                    className="p-2.5 bg-slate-50 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all"
+                    title="Eliminar Costo Fijo"
+                  >
+                    <Trash2 size={18} />
                   </button>
                 </div>
               </div>
@@ -192,7 +213,7 @@ const GastosFijos: React.FC = () => {
           <div className="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden">
             <div className="px-8 py-6 bg-slate-50 border-b border-slate-100 flex justify-between items-center">
               <h2 className="text-xl font-black text-slate-900 uppercase tracking-tight">
-                {editingId ? "Editar Gasto" : "Configurar Gasto"}
+                {editingId ? "Editar Costo" : "Configurar Costo"}
               </h2>
               <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-slate-600">
                 <Plus size={24} className="rotate-45" />

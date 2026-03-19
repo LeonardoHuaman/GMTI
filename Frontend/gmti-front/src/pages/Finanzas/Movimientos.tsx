@@ -328,7 +328,7 @@ const Movimientos: React.FC = () => {
                       </option>
                     ))}
                   </optgroup>
-                  <optgroup label="GASTOS FIJOS">
+                  <optgroup label="">
                     {gastosFijos.map(g => (
                       <option key={`g-${g.id}`} value={`Pago ${g.descripcion.toLowerCase()}: ${g.nombre}`}>
                         {g.nombre} ({g.descripcion})

@@ -12,7 +12,12 @@ import {
   Receipt,
   CreditCard,
   Building2,
-  LayoutGrid
+  LayoutGrid,
+  Package,
+  CalendarDays,
+  BoxesIcon,
+  Users,
+  Tag
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { supabase } from '@/lib/supabase';
@@ -41,8 +46,18 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
     { to: '/finanzas/resumen', icon: Wallet, label: 'Resumen' },
     { to: '/finanzas/movimientos', icon: Receipt, label: 'Movimientos' },
     { to: '/finanzas/deudas', icon: CreditCard, label: 'Deudas' },
-    { to: '/finanzas/gastos-fijos', icon: Building2, label: 'Gastos Fijos' },
+    { to: '/finanzas/gastos-fijos', icon: Building2, label: 'Costos Fijos' },
     { to: '/finanzas/rendiciones', icon: LayoutGrid, label: 'Rendiciones' },
+    { to: '/finanzas/control-compras', icon: FileText, label: 'Control Compras' },
+  ];
+
+  const inventoryItems = [
+    { to: '/inventario/resumen',    icon: BarChart3,     label: 'Resumen' },
+    { to: '/inventario/productos',  icon: Tag,           label: 'Productos' },
+    { to: '/inventario/activos',    icon: Package,       label: 'Activos' },
+    { to: '/inventario/alquileres', icon: CalendarDays,  label: 'Alquileres' },
+    { to: '/inventario/stock',      icon: BoxesIcon,     label: 'Stock' },
+    { to: '/inventario/clientes',   icon: Users,         label: 'Clientes' },
   ];
 
   return (
@@ -84,7 +99,15 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 mt-4 px-3 space-y-2">
+      <nav className="flex-1 mt-4 px-3 space-y-2 overflow-y-auto custom-scrollbar">
+        <div className="pt-2 pb-2 px-4">
+          {!isCollapsed ? (
+            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Control Administrativo</p>
+          ) : (
+            <div className="h-px bg-slate-100 w-full" />
+          )}
+        </div>
+
         {navItems.map((item) => (
           <NavLink
             key={item.to}
@@ -120,6 +143,31 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
               isActive 
                 ? "bg-slate-900 text-white shadow-lg shadow-slate-200" 
                 : "text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+            )}
+          >
+            <item.icon size={20} className={cn("shrink-0", isCollapsed ? "mx-auto" : "")} />
+            {(!isCollapsed || (isOpen && window.innerWidth < 1024)) && <span className="text-sm font-bold">{item.label}</span>}
+          </NavLink>
+        ))}
+
+        <div className="pt-4 pb-2 px-4">
+          {!isCollapsed ? (
+            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Control de Inventario</p>
+          ) : (
+            <div className="h-px bg-slate-100 w-full" />
+          )}
+        </div>
+
+        {inventoryItems.map((item) => (
+          <NavLink
+            key={item.to}
+            to={item.to}
+            onClick={onClose}
+            className={({ isActive }) => cn(
+              "flex items-center gap-4 px-4 py-2.5 rounded-xl transition-all duration-200 group",
+              isActive 
+                ? "bg-brand-primary text-white shadow-lg shadow-brand-primary/20" 
+                : "text-slate-500 hover:bg-slate-100 hover:text-brand-primary"
             )}
           >
             <item.icon size={20} className={cn("shrink-0", isCollapsed ? "mx-auto" : "")} />
