@@ -9,11 +9,14 @@ SIRE_PLACEHOLDER_DESC = "Sincronizado vía SUNAT SIRE"
 
 
 def supabase_headers(service_key: str) -> dict:
-    return {
+    headers = {
         "apikey": service_key,
-        "Authorization": f"Bearer {service_key}",
         "Content-Type": "application/json",
     }
+    # Las nuevas claves sb_secret_ autentican directo por apikey; las legacy JWT usan Bearer
+    if not service_key.startswith("sb_secret_"):
+        headers["Authorization"] = f"Bearer {service_key}"
+    return headers
 
 
 def main() -> int:
